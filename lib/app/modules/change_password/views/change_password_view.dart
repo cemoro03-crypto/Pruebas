@@ -47,7 +47,9 @@ class ChangePasswordView extends GetView<ChangePasswordController> {
               hint: '*************',
               obsecureText: controller.oldPassObs.value,
               suffixIcon: IconButton(
-                icon: (controller.oldPassObs.value != false) ? SvgPicture.asset('assets/icons/show.svg') : SvgPicture.asset('assets/icons/hide.svg'),
+                icon: (controller.oldPassObs.value != false)
+                    ? SvgPicture.asset('assets/icons/show.svg')
+                    : SvgPicture.asset('assets/icons/hide.svg'),
                 onPressed: () {
                   controller.oldPassObs.value = !(controller.oldPassObs.value);
                 },
@@ -61,7 +63,9 @@ class ChangePasswordView extends GetView<ChangePasswordController> {
               hint: '******************',
               obsecureText: controller.newPassObs.value,
               suffixIcon: IconButton(
-                icon: (controller.newPassObs.value != false) ? SvgPicture.asset('assets/icons/show.svg') : SvgPicture.asset('assets/icons/hide.svg'),
+                icon: (controller.newPassObs.value != false)
+                    ? SvgPicture.asset('assets/icons/show.svg')
+                    : SvgPicture.asset('assets/icons/hide.svg'),
                 onPressed: () {
                   controller.newPassObs.value = !(controller.newPassObs.value);
                 },
@@ -75,9 +79,12 @@ class ChangePasswordView extends GetView<ChangePasswordController> {
               hint: '******************',
               obsecureText: controller.newPassCObs.value,
               suffixIcon: IconButton(
-                icon: (controller.newPassCObs.value != false) ? SvgPicture.asset('assets/icons/show.svg') : SvgPicture.asset('assets/icons/hide.svg'),
+                icon: (controller.newPassCObs.value != false)
+                    ? SvgPicture.asset('assets/icons/show.svg')
+                    : SvgPicture.asset('assets/icons/hide.svg'),
                 onPressed: () {
-                  controller.newPassCObs.value = !(controller.newPassCObs.value);
+                  controller.newPassCObs.value =
+                      !(controller.newPassCObs.value);
                 },
               ),
             ),
@@ -93,14 +100,16 @@ class ChangePasswordView extends GetView<ChangePasswordController> {
                   }
                 },
                 child: Text(
-                  (controller.isLoading.isFalse) ? "Change Password" : 'Loading...',
+                  (controller.isLoading.isFalse)
+                      ? "Change Password"
+                      : 'Loading...',
                   style: TextStyle(
                     fontSize: 16,
                     fontFamily: 'poppins',
                   ),
                 ),
                 style: ElevatedButton.styleFrom(
-                  primary: AppColor.primary,
+                  backgroundColor: AppColor.primary,
                   padding: EdgeInsets.symmetric(vertical: 18),
                   elevation: 0,
                   shape: RoundedRectangleBorder(

@@ -101,9 +101,12 @@ class NewPasswordView extends GetView<NewPasswordController> {
                     hint: '*****************',
                     obsecureText: controller.newPassObs.value,
                     suffixIcon: IconButton(
-                      icon: (controller.newPassObs.value != false) ? SvgPicture.asset('assets/icons/show.svg') : SvgPicture.asset('assets/icons/hide.svg'),
+                      icon: (controller.newPassObs.value != false)
+                          ? SvgPicture.asset('assets/icons/show.svg')
+                          : SvgPicture.asset('assets/icons/hide.svg'),
                       onPressed: () {
-                        controller.newPassObs.value = !(controller.newPassObs.value);
+                        controller.newPassObs.value =
+                            !(controller.newPassObs.value);
                       },
                     ),
                   ),
@@ -115,9 +118,12 @@ class NewPasswordView extends GetView<NewPasswordController> {
                     hint: '*****************',
                     obsecureText: controller.newPassCObs.value,
                     suffixIcon: IconButton(
-                      icon: (controller.newPassCObs.value != false) ? SvgPicture.asset('assets/icons/show.svg') : SvgPicture.asset('assets/icons/hide.svg'),
+                      icon: (controller.newPassCObs.value != false)
+                          ? SvgPicture.asset('assets/icons/show.svg')
+                          : SvgPicture.asset('assets/icons/hide.svg'),
                       onPressed: () {
-                        controller.newPassCObs.value = !(controller.newPassCObs.value);
+                        controller.newPassCObs.value =
+                            !(controller.newPassCObs.value);
                       },
                     ),
                   ),
@@ -134,7 +140,9 @@ class NewPasswordView extends GetView<NewPasswordController> {
                         }
                       },
                       child: Text(
-                        (controller.isLoading.isFalse) ? 'Continue' : 'Loading...',
+                        (controller.isLoading.isFalse)
+                            ? 'Continue'
+                            : 'Loading...',
                         style: TextStyle(
                           fontSize: 16,
                           fontFamily: 'poppins',
@@ -144,7 +152,7 @@ class NewPasswordView extends GetView<NewPasswordController> {
                       style: ElevatedButton.styleFrom(
                         padding: EdgeInsets.symmetric(vertical: 18),
                         elevation: 0,
-                        primary: AppColor.primary,
+                        backgroundColor: AppColor.primary,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8),
                         ),

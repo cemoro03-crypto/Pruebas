@@ -64,9 +64,9 @@ class CustomAlertDialog {
                     ),
                     style: ElevatedButton.styleFrom(
                       padding: EdgeInsets.symmetric(vertical: 12),
-                      primary: AppColor.primaryExtraSoft,
+                      backgroundColor: AppColor.primaryExtraSoft,
                       elevation: 0,
-                      onPrimary: AppColor.primary,
+                      foregroundColor: AppColor.primary,
                     ),
                   ),
                 ),
@@ -77,7 +77,7 @@ class CustomAlertDialog {
                     onPressed: onConfirm,
                     child: Text("confirm"),
                     style: ElevatedButton.styleFrom(
-                      primary: AppColor.primary,
+                      backgroundColor: AppColor.primary,
                       padding: EdgeInsets.symmetric(vertical: 12),
                       elevation: 0,
                     ),
@@ -143,9 +143,9 @@ class CustomAlertDialog {
                     ),
                     style: ElevatedButton.styleFrom(
                       padding: EdgeInsets.symmetric(vertical: 12),
-                      primary: AppColor.primaryExtraSoft,
+                      backgroundColor: AppColor.primaryExtraSoft,
                       elevation: 0,
-                      onPrimary: AppColor.primary,
+                      foregroundColor: AppColor.primary,
                     ),
                   ),
                 ),
@@ -156,7 +156,7 @@ class CustomAlertDialog {
                     onPressed: onConfirm,
                     child: Text("confirm"),
                     style: ElevatedButton.styleFrom(
-                      primary: AppColor.primary,
+                      backgroundColor: AppColor.primary,
                       padding: EdgeInsets.symmetric(vertical: 12),
                       elevation: 0,
                     ),

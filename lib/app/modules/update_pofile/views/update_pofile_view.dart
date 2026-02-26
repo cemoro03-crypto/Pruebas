@@ -2,7 +2,6 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-
 import 'package:get/get.dart';
 import 'package:presence/app/style/app_color.dart';
 import 'package:presence/app/widgets/custom_input.dart';
@@ -11,11 +10,14 @@ import '../controllers/update_pofile_controller.dart';
 
 class UpdatePofileView extends GetView<UpdatePofileController> {
   final Map<String, dynamic> user = Get.arguments;
+
   @override
   Widget build(BuildContext context) {
+    // Inicializa los valores de los TextEditingControllers
     controller.employeeidC.text = user["employee_id"];
     controller.nameC.text = user["name"];
     controller.emailC.text = user["email"];
+
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -32,14 +34,14 @@ class UpdatePofileView extends GetView<UpdatePofileController> {
         actions: [
           Obx(
             () => TextButton(
-              onPressed: () {
-                if (controller.isLoading.isFalse) {
-                  controller.updateProfile();
-                }
-              },
-              child: Text((controller.isLoading.isFalse) ? 'Done' : 'Loading...'),
+              onPressed: controller.isLoading.isFalse
+                  ? controller.updateProfile
+                  : null,
+              child: Text(
+                controller.isLoading.isFalse ? 'Done' : 'Loading...',
+              ),
               style: TextButton.styleFrom(
-                primary: AppColor.primary,
+                foregroundColor: AppColor.primary, // Color del texto
               ),
             ),
           ),
@@ -61,37 +63,35 @@ class UpdatePofileView extends GetView<UpdatePofileController> {
         physics: BouncingScrollPhysics(),
         padding: EdgeInsets.all(20),
         children: [
-          // section 1 - Profile Picture
+          // Section 1 - Profile Picture
           Center(
             child: Stack(
               children: [
                 GetBuilder<UpdatePofileController>(
                   builder: (controller) {
+                    Widget imageWidget;
                     if (controller.image != null) {
-                      return ClipOval(
-                        child: Container(
-                          width: 98,
-                          height: 98,
-                          color: AppColor.primaryExtraSoft,
-                          child: Image.file(
-                            File(controller.image!.path),
-                            fit: BoxFit.cover,
-                          ),
-                        ),
+                      imageWidget = Image.file(
+                        File(controller.image!.path),
+                        fit: BoxFit.cover,
                       );
                     } else {
-                      return ClipOval(
-                        child: Container(
-                          width: 98,
-                          height: 98,
-                          color: AppColor.primaryExtraSoft,
-                          child: Image.network(
-                            (user["avatar"] == null || user['avatar'] == "") ? "https://ui-avatars.com/api/?name=${user['name']}/" : user['avatar'],
-                            fit: BoxFit.cover,
-                          ),
-                        ),
+                      imageWidget = Image.network(
+                        (user["avatar"] == null || user['avatar'] == "")
+                            ? "https://ui-avatars.com/api/?name=${user['name']}/"
+                            : user['avatar'],
+                        fit: BoxFit.cover,
                       );
                     }
+
+                    return ClipOval(
+                      child: Container(
+                        width: 98,
+                        height: 98,
+                        color: AppColor.primaryExtraSoft,
+                        child: imageWidget,
+                      ),
+                    );
                   },
                 ),
                 Positioned(
@@ -101,9 +101,7 @@ class UpdatePofileView extends GetView<UpdatePofileController> {
                     width: 36,
                     height: 36,
                     child: ElevatedButton(
-                      onPressed: () {
-                        controller.pickImage();
-                      },
+                      onPressed: controller.pickImage,
                       child: SvgPicture.asset('assets/icons/camera.svg'),
                       style: ElevatedButton.styleFrom(
                         padding: EdgeInsets.zero,
@@ -117,7 +115,8 @@ class UpdatePofileView extends GetView<UpdatePofileController> {
               ],
             ),
           ),
-          //section 2 - user data
+
+          // Section 2 - User Data
           CustomInput(
             controller: controller.nameC,
             label: "Full Name",
